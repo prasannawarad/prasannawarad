@@ -1,109 +1,143 @@
 <a href="https://prasannawarad.com"><img src="./assets/hero.svg" width="100%" alt="Prasanna Warad. I build software, data pipelines, and the AI that runs on them."></a>
 
-I'm a software developer in West Palm Beach, building new apps for power delivery at FPL (Florida Power & Light). Before that I built retail data pipelines, AI hiring workflows and retrieval systems.
+**I'm a software developer at FPL (Florida Power & Light), building new apps for power delivery.** I studied electrical engineering, then worked in data, then AI. This job needs all three, and that's as much as I can share about it publicly.
 
-**[prasannawarad.com](https://prasannawarad.com)** · [Resume](https://prasannawarad.com/resume/) · [LinkedIn](https://www.linkedin.com/in/prasannawarad) · [waradprasanna@gmail.com](mailto:waradprasanna@gmail.com)
+Before FPL, I worked on the pipelines behind Dollar General's retail analytics at HCLTech, and built the first version of an AI hiring system at Cloud BC Labs.
 
-> **Rather ask than scroll?** [My site](https://prasannawarad.com) has a chatbot that answers as me. Common questions get an instant answer, and everything else goes to an AI behind a Cloudflare Worker. It also takes commands: try `help` or `grep spark`.
+[LinkedIn](https://www.linkedin.com/in/prasannawarad) · [Resume](https://prasannawarad.com/resume/) · [Email](mailto:waradprasanna@gmail.com)
 
-## Start with these three
+## The AI is one box of six
 
-### [RAGBase](https://github.com/prasannawarad/RAGbase)
+Messy data comes in. I clean it, store it, and do the math and search in ordinary code. Then a model reads and writes, something checks the model, and a person gets an answer they can use. Five of those six boxes aren't AI. I build those too.
 
-Ask questions across your own documents and get answers that link back to the exact passage. [Read the case study](https://prasannawarad.com/work/ragbase/).
+<a href="#this-meeting-could-have-been-a-readme"><picture><source media="(max-width: 1011px)" srcset="./assets/map-narrow.svg"><img src="./assets/map-wide.svg" width="100%" alt="One system in six boxes: clean, store, compute, AI, check, app. Only the AI box is gold. Seven of my projects are listed underneath, showing which boxes each one has and what it uses there."></picture></a>
 
-- **How it works:** keyword search finds the right words and misses the meaning. Vector search does the opposite. RAGBase runs both and merges the two rankings with reciprocal rank fusion.
-- **Where it falls short:** the released version pulls every chunk's text to the server on each question, which is wrong for a real library. A rewrite on a public branch moves both rankings into Postgres.
+## This meeting could have been a README
 
-`Next.js 15` `TypeScript` `Supabase pgvector` `Gemini embeddings` `Groq`
+Things people say in meetings, and what I'd say back. **Open any line** for what I did, and the catch.
 
-### [Market Research Copilot](https://github.com/prasannawarad/market-research-copilot)
+<details>
+<summary><code>CLEAN</code> <b>"The report is slow and the numbers look off."</b><br>I worked on both, in pipelines serving Dollar General's 19,000+ stores.</summary>
 
-A stock-research agent on Databricks that saves its conclusions where people will see them. [Read the case study](https://prasannawarad.com/work/market-research-copilot/).
+<br>
 
-- **How it works:** Spark computes returns, volatility, unusual volume and drawdown, then joins them to same-day news. An MCP server gives the agent 11 tools. Four of them write, so its reports land in the same tables the app reads.
-- **Where it falls short:** prices are end-of-day only, and Databricks' free edition can't write to Lakebase directly. The pipeline generates a SQL file that I load by hand. Every statement is an upsert, so running it twice does no harm.
+I tuned Spark and Airflow pipelines with partition pruning and query caching. I also checked 2M+ transaction records and fixed the gaps that were skewing inventory forecasts. Reporting latency fell 28%. That was a team result, and my work contributed to it.
 
-`PySpark` `Delta + Unity Catalog` `Lakebase pgvector` `FastMCP` `Flask`
+**The catch:** that code is private. For the same habit in public, [this check](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/src/ingest/quality.py#L33-L55) stops a pipeline when an annual report parses into almost nothing.
 
-### [CodeLens AI](https://github.com/prasannawarad/codelens-ai)
+</details>
 
-Scores a codebase from 0 to 100, lists what's wrong, and tracks what gets fixed. [Read the case study](https://prasannawarad.com/work/codelens-ai/).
+<details>
+<summary><code>STORE</code> <b>"How did that even get into the database?"</b><br>It can't, if the database is the one saying no.</summary>
 
-- **How it works:** audits run through a queue. Each file is hashed, so only the ones that changed go back to the model.
-- **Where it falls short:** I labeled 13 defects by hand to test the reviewer. The demo mode, which uses no AI, finds 4 of them with no false alarms. I haven't published a score for the AI yet, so I don't claim one.
+<br>
 
-`React` `Node.js + Express` `BullMQ + Redis` `Prisma + Postgres` `Gemini`
+In [Lakebase Support Desk](https://github.com/prasannawarad/databricks-support-desk-prasanna), the rules live in [the table itself](https://github.com/prasannawarad/databricks-support-desk-prasanna/blob/cee47943bfae365893a1b7b80992702e283ff3c1/schema.sql#L4-L14). A bad status is rejected even when the app has a bug:
 
-## More projects
+```sql
+CHECK (status IN ('open', 'in_progress', 'resolved'))
+```
 
-| Project | What it does |
-|---|---|
-| **[SEC Filing Intelligence](https://github.com/prasannawarad/sec-rag-intel)** | Cited answers from the annual reports of eight companies. My own test showed it was reliable on one company (0.92 faithfulness) and shaky on several (0.52), so each company now gets its own search.<br>`LangChain` `Pinecone + ChromaDB` `RAGAS` `FastAPI` |
-| **[Incident Room](https://github.com/prasannawarad/incident-room)**<br>[Live demo](https://incident-room-pw.app.space) | A live timeline everyone in an outage writes to together. Afterwards it drafts the postmortem, and any source the AI made up is thrown out before it's saved.<br>`TypeScript` `React` `DeepSpace SDK` `Claude Code` |
-| **[InvestIQ](https://github.com/prasannawarad/InvestIQ)**<br>5th place, Goldman Sachs / UTD hackathon | A portfolio co-pilot for beginner investors, built with a hackathon team. A deterministic engine does the rebalancing math, and an AI called Kuber only explains it. I built the Chrome extension, and helped plan the features and how Kuber talks to people.<br>`Next.js` `Groq` `ElevenLabs` `Chrome extension` |
-| **[Weather Prediction MCP Agent](https://github.com/prasannawarad/databricks-weather-prediction-mcp-agent)** | Forecast tools an AI agent can call directly, with structured replies and explicit handling for bad inputs and failed requests.<br>`FastMCP` `Databricks Apps` `Agent Bricks` |
-| **[Weather Intelligence Retrieval](https://github.com/prasannawarad/weather-intelligence-retrieval-service)** | Turns free-text National Weather Service alerts into something you can search by meaning.<br>`Databricks` `Lakebase pgvector` `Sentence Transformers` `Flask` |
-| **[PrepAI Pro](https://github.com/prasannawarad/prepai-pro)**<br>[Live demo](https://prepai.prasannawarad.com) | Company research, interview stories built from your resume, and five-question mock interviews with a scorecard.<br>`React 19` `Gemini` `Groq web search` |
-| **[DataDoc AI](https://github.com/prasannawarad/DataDoc_AI)**<br>[Live demo](https://datadocai.netlify.app) | Upload a CSV, ask questions in plain English, and get data-quality issues, SQL fixes and charts.<br>`React` `Gemini` `In-browser SQL` `Plotly` |
-| **[Lakebase Support Desk](https://github.com/prasannawarad/databricks-support-desk-prasanna)** | A ticketing app whose rules live in the database, so a bad status is rejected even when the app has a bug.<br>`Databricks Apps` `Lakebase Postgres` `Flask` |
-| **[Credit Risk Modeling](https://github.com/prasannawarad/credit-risk-default-prediction)** | Predicting defaults on 255K+ loans. Always guessing "no default" is already 88% accurate, so I judged models on ROC-AUC instead. XGBoost led at 0.74.<br>`Python` `XGBoost` `scikit-learn` `SMOTE` |
-| **[CardioRisk](https://github.com/prasannawarad/CardioRisk)** | Predicting heart disease from 319K+ CDC health records. Naive Bayes did best at 0.79 AUC. A decision tree had higher accuracy at 0.50 AUC, which means it had learned nothing.<br>`R` `Statistical modeling` |
+**The catch:** it's a small bootcamp project, and adding a status now means changing the database, not just the app.
 
-No live link means the demo is offline for now, or there isn't a public one. All the code is here on GitHub.
+</details>
 
-## Experience
+<details>
+<summary><code>COMPUTE</code> <b>"Search only works if you know the exact words."</b><br>Search by words and by meaning, then merge the two lists.</summary>
 
-**Software Developer, FPL (Florida Power & Light)** · Nov 2026 to now<br>
-Power Delivery Diagnostic Center
+<br>
 
-I build new, scalable apps for power delivery, the lines and substations that bring electricity to people. That means working with a lot of electrical data.
+[RAGBase](https://github.com/prasannawarad/RAGbase) answers questions across your own documents and links each answer to the exact passage. Whatever ranks high on either list [rises to the top](https://github.com/prasannawarad/RAGbase/blob/1c60090f10915579cd7d2a7c8a66473b0c480539/src/lib/search.ts#L151-L157).
 
-- Start with the requirements, and find out what slows people down.
-- Design and build something new that fixes it, including the logic around the data.
-- Use AI where it helps someone make a better decision or skip routine work.
+**The catch:** the released version pulls every chunk's text to the server on each question, which is wrong for a big library. A rewrite on a public branch moves that work into Postgres.
 
-That's as much as I can share publicly.
+</details>
 
-**Software Engineer Intern, AI & Data Engineering, Cloud BC Labs** · Oct 2025 to May 2026<br>
-Reston, VA
+<details>
+<summary><code>COMPUTE</code> <b>"Can we trust the AI with the math?"</b><br>We didn't. Ordinary code does the math, and the AI only explains it.</summary>
 
-Built the first version of an AI system that screens job candidates, from the job description onward. No real candidates have used it.
+<br>
 
-- Automated the hand-offs with n8n and a Groq LLM: a new job description writes its own role-specific questions and emails the candidates. The automated steps take under 2 minutes.
-- Connected DeepFace for identity, Groq for scoring, Whisper for transcription and MediaPipe for proctoring, with nobody moving files between them.
-- Designed the PostgreSQL schema from scratch, so every score, flag and decision can be traced.
+[InvestIQ](https://github.com/prasannawarad/InvestIQ) helps beginners rebalance a portfolio. [The engine](https://github.com/prasannawarad/InvestIQ/tree/1c29fd5880b36ff615366c5649f36ee70d341312/packages/engine) works out every trade, and an AI called Kuber puts it in plain words. It took 5th place at a Goldman Sachs / UTD hackathon.
 
-**Data Engineer, HCLTech, for Dollar General** · Feb 2023 to Jul 2024<br>
-Noida, India
+**The catch:** it was a team project. My part was the Chrome extension, and helping plan the features and how Kuber talks to people.
 
-Optimized the Spark and Airflow pipelines behind Dollar General's retail analytics.
+</details>
 
-- Tuned the pipelines with partition pruning and query caching, across an analytics stack serving 19,000+ stores. That contributed to a 28% cut in reporting latency.
-- Checked 2M+ transaction records with Python and SQL anomaly detection, and fixed the data gaps that made inventory forecasts less accurate.
-- Built a model with scikit-learn and PyTorch that reads AWS system logs and flags what is likely to fail before it does. It helped cut incident response time by 25%.
+<details>
+<summary><code>AI</code> <b>"What is this going to cost us?"</b><br>Less, if the model only sees what changed.</summary>
 
-## How I work
+<br>
 
-- **People first.** I sit down with the people who will use it before I build anything, to learn what slows them down.
-- **Simple beats clever.** If I can't explain a design on a whiteboard, it's too complicated.
-- **Show the source.** Answers come with their sources, and I measure whether they're true.
-- **Math first, then AI.** Reproducible math works out the numbers. The AI explains them.
+[CodeLens AI](https://github.com/prasannawarad/codelens-ai) scores a codebase from 0 to 100. It [hashes every file](https://github.com/prasannawarad/codelens-ai/blob/72124adc32479051f7a96dd987c9795ac0d99758/server/src/services/incremental.js#L8-L21), and a re-audit sends only the changed ones to the model. If nothing changed, it doesn't call the model at all.
 
-## What I work with
+**The catch:** after a partial audit the AI's scores cover only the changed files, so two totals aren't strictly comparable.
 
-- **Languages and backend:** Python, SQL, TypeScript, R, React, Bash, FastAPI, Flask, Node.js, Express, Docker, GitHub Actions
-- **Agentic AI and LLMs:** RAG, hybrid search, reciprocal rank fusion, MMR, RAGAS, LangChain, MCP, FastMCP, n8n, Groq, Ollama, Whisper
-- **Data engineering:** ETL / ELT, Apache Spark, PySpark, Apache Airflow, Databricks, Delta Lake / Unity Catalog, lakehouse architecture, data modeling, query optimization, data quality validation
-- **ML and statistics:** scikit-learn, PyTorch, pandas, NumPy, classification, model evaluation, DeepFace, MediaPipe
-- **Databases and cloud:** PostgreSQL, pgvector, ChromaDB, Pinecone, Supabase, Snowflake, Databricks Lakebase, AWS
+</details>
 
-## Education and certifications
+<details open>
+<summary><code>CHECK</code> <b>"It cited a source that doesn't exist."</b><br>Check every citation against the real list. Drop the fakes before anything is saved.</summary>
 
-- **MS, Information Technology & Management**, The University of Texas at Dallas, 2026. GPA 3.88, Dean's Excellence Scholar, with a graduate certificate in Business Analytics & Data Mining.
-- **BE, Electrical Engineering**, Savitribai Phule Pune University, 2022.
-- **Certifications:** DataExpert.io AI Data Engineer, Snowflake SnowPro Platform Associate, Salesforce Certified AI Associate, KNIME Basic Proficiency, HIPAA Awareness.
+<br>
 
-## Away from work
+In [Incident Room](https://github.com/prasannawarad/incident-room), everyone in an outage writes to one live timeline, and an AI drafts the postmortem from it. If no real citation survives [this check](https://github.com/prasannawarad/incident-room/blob/6c1b2357b80185823d1448bdaf5617ecf579e8ea/src/actions/generate-postmortem.ts#L207-L213), the draft is thrown out:
 
-I play cricket, pickleball and table tennis, and watch soccer every single week. I read fiction and philosophy, binge Suits, Billions and Modern Family, and I'm a big Marvel and anime fan.
+```ts
+const survivors = candidate.sourceEntryIds.filter((entryId) => validEntryIds.has(entryId))
+if (survivors.length === 0) continue
+```
+
+**The catch:** it proves the source is real, not that the AI read it correctly. [Try it live](https://incident-room-pw.app.space) (needs a sign-in).
+
+</details>
+
+<details>
+<summary><code>CHECK</code> <b>"How do we know the answers are any good?"</b><br>Test it, and publish the bad score too. Mine got 0.92 on one company and 0.52 on several.</summary>
+
+<br>
+
+[SEC Filing Intelligence](https://github.com/prasannawarad/sec-rag-intel) answers questions from the annual reports of eight companies. I [scored 20 questions](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/README.md?plain=1#L114-L133) on faithfulness: does the answer stick to the documents? One search across everything did badly on several companies, so now [each company gets its own](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/src/retrieval/retriever.py#L89-L97).
+
+**The catch:** I haven't published a re-run since the fix, so I can't tell you it worked yet.
+
+</details>
+
+<details>
+<summary><code>CHECK</code> <b>"The model is 88% accurate!"</b><br>So is guessing "no" every time.</summary>
+
+<br>
+
+In [Credit Risk Modeling](https://github.com/prasannawarad/credit-risk-default-prediction), about 88% of the 255K+ loans never defaulted, so accuracy says almost nothing. I compared five models on ROC-AUC instead, which asks whether risky loans rank above safe ones. XGBoost led at 0.74.
+
+**The catch:** at its default cutoff, that winning model catches only about 9% of the defaults. Someone still has to decide how many false alarms are worth it.
+
+</details>
+
+<details>
+<summary><code>APP</code> <b>"Someone still copies this between four tools."</b><br>I connected four AI services so nobody has to.</summary>
+
+<br>
+
+At Cloud BC Labs, a new job description writes its own screening questions and emails the candidates in under 2 minutes. Then four services check identity, transcribe, watch and score, and every decision can be traced in Postgres.
+
+**The catch:** it's a first version, no real candidates have used it, and there's no public code to link.
+
+</details>
+
+Got one I missed? [Send it over](mailto:waradprasanna@gmail.com).
+
+## Pick a door
+
+- **Running a company?** [Drop a CSV into DataDoc AI](https://datadocai.netlify.app) and ask it a question in plain English.
+- **Leading a team?** [Read how RAGBase works](https://prasannawarad.com/work/ragbase/), including what's wrong with the released version.
+- **Writing the code?** [Start with these Spark window functions](https://github.com/prasannawarad/market-research-copilot/blob/5c4a196d97c965658c2921aa324d4f4459c95222/pipeline/market_pipeline_serverless.py#L306-L334). They feed a stock-research agent with 11 tools, and four of them write back.
+- **Interviewing this week?** [PrepAI Pro](https://prepai.prasannawarad.com) asks you five questions and grades you.
+
+## `crontab -l`
+
+```crontab
+@weekly  play cricket or pickleball
+@weekly  watch soccer, no excuses
+@daily   anime, Marvel, Suits reruns
+@reboot  idea > weekend > real tool
+```
