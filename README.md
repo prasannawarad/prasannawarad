@@ -1,133 +1,109 @@
-<h1 align="center">Prasanna Warad</h1>
+<a href="https://prasannawarad.com"><img src="./assets/hero.svg" width="100%" alt="Prasanna Warad. I build software, data pipelines, and the AI that runs on them."></a>
 
-<p align="center">
-  <strong>Building Data &amp; Agentic AI Systems</strong><br/>
-  Data pipelines, RAG systems, and LLM workflows — end to end, deployed, and documented.<br/>
-  M.S. in IT &amp; Management, UT Dallas '26 — Dean's Excellence Scholar · ex-HCLTech · Dallas, TX
-</p>
+I'm a software developer in West Palm Beach, building new apps for power delivery at FPL (Florida Power & Light). Before that I built retail data pipelines, AI hiring workflows and retrieval systems.
 
-<p align="center">
-  <a href="https://prasannawarad.com"><strong>prasannawarad.com</strong></a> ·
-  <a href="https://www.linkedin.com/in/prasannawarad">LinkedIn</a> ·
-  <a href="mailto:waradprasanna@gmail.com">Email</a>
-</p>
+**[prasannawarad.com](https://prasannawarad.com)** · [Resume](https://prasannawarad.com/resume/) · [LinkedIn](https://www.linkedin.com/in/prasannawarad) · [waradprasanna@gmail.com](mailto:waradprasanna@gmail.com)
 
-<p align="center">
-  <strong>🟢 Open to full-time roles</strong> — Data Engineer · AI/ML Engineer · Data Platform<br/>
-  <sub>Based in Dallas, TX · open to relocation anywhere in the U.S. · available immediately</sub>
-</p>
+> **Rather ask than scroll?** [My site](https://prasannawarad.com) has a chatbot that answers as me. Common questions get an instant answer, and everything else goes to an AI behind a Cloudflare Worker. It also takes commands: try `help` or `grep spark`.
 
-> 🤖 **Don't feel like scrolling?** Ask [**Prasanna AI**](https://prasannawarad.com) — the chat widget on my portfolio answers questions about my work, my projects, and even my anime backlog. I built it myself: Cloudflare Worker + Groq, grounded in a structured knowledge base.
+## Start with these three
 
----
+### [RAGBase](https://github.com/prasannawarad/RAGbase)
 
-### 🧭 Hiring for a specific role? Start here
+Ask questions across your own documents and get answers that link back to the exact passage. [Read the case study](https://prasannawarad.com/work/ragbase/).
 
-| If you're hiring for… | Read these first |
+- **How it works:** keyword search finds the right words and misses the meaning. Vector search does the opposite. RAGBase runs both and merges the two rankings with reciprocal rank fusion.
+- **Where it falls short:** the released version pulls every chunk's text to the server on each question, which is wrong for a real library. A rewrite on a public branch moves both rankings into Postgres.
+
+`Next.js 15` `TypeScript` `Supabase pgvector` `Gemini embeddings` `Groq`
+
+### [Market Research Copilot](https://github.com/prasannawarad/market-research-copilot)
+
+A stock-research agent on Databricks that saves its conclusions where people will see them. [Read the case study](https://prasannawarad.com/work/market-research-copilot/).
+
+- **How it works:** Spark computes returns, volatility, unusual volume and drawdown, then joins them to same-day news. An MCP server gives the agent 11 tools. Four of them write, so its reports land in the same tables the app reads.
+- **Where it falls short:** prices are end-of-day only, and Databricks' free edition can't write to Lakebase directly. The pipeline generates a SQL file that I load by hand. Every statement is an upsert, so running it twice does no harm.
+
+`PySpark` `Delta + Unity Catalog` `Lakebase pgvector` `FastMCP` `Flask`
+
+### [CodeLens AI](https://github.com/prasannawarad/codelens-ai)
+
+Scores a codebase from 0 to 100, lists what's wrong, and tracks what gets fixed. [Read the case study](https://prasannawarad.com/work/codelens-ai/).
+
+- **How it works:** audits run through a queue. Each file is hashed, so only the ones that changed go back to the model.
+- **Where it falls short:** I labeled 13 defects by hand to test the reviewer. The demo mode, which uses no AI, finds 4 of them with no false alarms. I haven't published a score for the AI yet, so I don't claim one.
+
+`React` `Node.js + Express` `BullMQ + Redis` `Prisma + Postgres` `Gemini`
+
+## More projects
+
+| Project | What it does |
 |---|---|
-| **Data Engineering / Platform** | [market-research-copilot](https://github.com/prasannawarad/market-research-copilot) — Spark → Delta/Unity Catalog → pgvector serving · [CardioRisk](https://github.com/prasannawarad/CardioRisk) — deterministic config-driven pipeline · plus production Spark/Airflow reporting pipelines for national retail operations at HCLTech ↓ |
-| **AI / ML Engineering** | [sec-rag-intel](https://github.com/prasannawarad/sec-rag-intel) — RAG with RAGAS-measured faithfulness · [RAGbase](https://github.com/prasannawarad/RAGbase) — hybrid BM25 + vector retrieval · [credit-risk-default-prediction](https://github.com/prasannawarad/credit-risk-default-prediction) — imbalanced-class modeling |
-| **Full-stack / Product** | [codelens-ai](https://codelens-ai-olive.vercel.app) · [InvestIQ](https://invest-iq-kuber.netlify.app) · [DataDoc_AI](https://datadocai.netlify.app) — all three are live and clickable |
+| **[SEC Filing Intelligence](https://github.com/prasannawarad/sec-rag-intel)** | Cited answers from the annual reports of eight companies. My own test showed it was reliable on one company (0.92 faithfulness) and shaky on several (0.52), so each company now gets its own search.<br>`LangChain` `Pinecone + ChromaDB` `RAGAS` `FastAPI` |
+| **[Incident Room](https://github.com/prasannawarad/incident-room)**<br>[Live demo](https://incident-room-pw.app.space) | A live timeline everyone in an outage writes to together. Afterwards it drafts the postmortem, and any source the AI made up is thrown out before it's saved.<br>`TypeScript` `React` `DeepSpace SDK` `Claude Code` |
+| **[InvestIQ](https://github.com/prasannawarad/InvestIQ)**<br>5th place, Goldman Sachs / UTD hackathon | A portfolio co-pilot for beginner investors, built with a hackathon team. A deterministic engine does the rebalancing math, and an AI called Kuber only explains it. I built the Chrome extension, and helped plan the features and how Kuber talks to people.<br>`Next.js` `Groq` `ElevenLabs` `Chrome extension` |
+| **[Weather Prediction MCP Agent](https://github.com/prasannawarad/databricks-weather-prediction-mcp-agent)** | Forecast tools an AI agent can call directly, with structured replies and explicit handling for bad inputs and failed requests.<br>`FastMCP` `Databricks Apps` `Agent Bricks` |
+| **[Weather Intelligence Retrieval](https://github.com/prasannawarad/weather-intelligence-retrieval-service)** | Turns free-text National Weather Service alerts into something you can search by meaning.<br>`Databricks` `Lakebase pgvector` `Sentence Transformers` `Flask` |
+| **[PrepAI Pro](https://github.com/prasannawarad/prepai-pro)**<br>[Live demo](https://prepai.prasannawarad.com) | Company research, interview stories built from your resume, and five-question mock interviews with a scorecard.<br>`React 19` `Gemini` `Groq web search` |
+| **[DataDoc AI](https://github.com/prasannawarad/DataDoc_AI)**<br>[Live demo](https://datadocai.netlify.app) | Upload a CSV, ask questions in plain English, and get data-quality issues, SQL fixes and charts.<br>`React` `Gemini` `In-browser SQL` `Plotly` |
+| **[Lakebase Support Desk](https://github.com/prasannawarad/databricks-support-desk-prasanna)** | A ticketing app whose rules live in the database, so a bad status is rejected even when the app has a bug.<br>`Databricks Apps` `Lakebase Postgres` `Flask` |
+| **[Credit Risk Modeling](https://github.com/prasannawarad/credit-risk-default-prediction)** | Predicting defaults on 255K+ loans. Always guessing "no default" is already 88% accurate, so I judged models on ROC-AUC instead. XGBoost led at 0.74.<br>`Python` `XGBoost` `scikit-learn` `SMOTE` |
+| **[CardioRisk](https://github.com/prasannawarad/CardioRisk)** | Predicting heart disease from 319K+ CDC health records. Naive Bayes did best at 0.79 AUC. A decision tree had higher accuracy at 0.50 AUC, which means it had learned nothing.<br>`R` `Statistical modeling` |
 
----
+No live link means the demo is offline for now, or there isn't a public one. All the code is here on GitHub.
 
-### 🔭 Featured: AI & LLM Systems
+## Experience
 
-| Project | What it does | Stack |
-|---------|--------------|-------|
-| **[sec-rag-intel](https://github.com/prasannawarad/sec-rag-intel)** | Production-grade RAG over SEC 10-K/10-Q filings — grounded, **cited** answers built on MMR retrieval and local BGE embeddings, with hallucinations caught quantitatively via RAGAS faithfulness scores | Python · LangChain LCEL · ChromaDB / Pinecone · Groq Llama 3.3 70B · FastAPI · Streamlit |
-| **[codelens-ai](https://github.com/prasannawarad/codelens-ai)** — [live demo](https://codelens-ai-olive.vercel.app) | AI code-audit & technical-debt tracker: deterministic static metrics × LLM analysis, async BullMQ job queue, **incremental re-audits** via content-hash diffing, weighted 0–100 debt score over time | Node/Express · React · BullMQ + Redis · Prisma + Postgres · Gemini |
-| **[RAGbase](https://github.com/prasannawarad/RAGbase)** — [live](https://ragbase.prasannawarad.com) | Document-intelligence RAG platform: **hybrid retrieval (BM25 + vector + RRF)**, streaming answers with clickable chunk-level citations, chunk inspector, analytics dashboard | Next.js · Supabase pgvector · Gemini embeddings · Groq (SSE) |
-| **[InvestIQ](https://github.com/prasannawarad/InvestIQ)** — *Top 5, Goldman Sachs × UTD JSOM Hackathon* — [live](https://invest-iq-kuber.netlify.app) | AI investing guide for beginners: deterministic portfolio engine, streaming AI copilot with real-time voice briefings, and a Chrome extension that answers "what does this news mean for *my* portfolio?" | Next.js monorepo · Supabase · Groq · ElevenLabs · Plasmo MV3 |
-| **[DataDoc_AI](https://github.com/prasannawarad/DataDoc_AI)** — [live](https://datadocai.netlify.app) | Data-quality debugger: profile a CSV entirely in-browser, get AI-explained issues with suggested fix SQL, and query it with natural language → SQL | React · in-browser SQL engine · Express proxy · Gemini |
-| **[prepai-pro](https://github.com/prasannawarad/prepai-pro)** — [live](https://prepai-pro.vercel.app) | Interview intelligence: generates a company research dossier + STAR stories from your resume, then runs a scored multi-turn mock interview with adaptive difficulty and Whisper voice answers | React · Vite · Gemini 2.5 Flash · Groq Whisper |
+**Software Developer, FPL (Florida Power & Light)** · Nov 2026 to now<br>
+Power Delivery Diagnostic Center
 
-### 📊 Data Engineering & ML
+I build new, scalable apps for power delivery, the lines and substations that bring electricity to people. That means working with a lot of electrical data.
 
-| Project | What it does | Stack |
-|---------|--------------|-------|
-| **[market-research-copilot](https://github.com/prasannawarad/market-research-copilot)** | Lakehouse-to-agent pipeline: Spark job computes rolling returns, volatility, volume z-scores, and drawdown via **window functions**, embeds article text with a **pandas UDF**, and writes partitioned Delta + a distributed upsert into Postgres with **pgvector/HNSW** — then an **MCP server exposes 10 agent tools, 4 of which write back** | PySpark · Delta Lake / Unity Catalog · Lakebase Postgres · pgvector · FastMCP · Flask |
-| **[credit-risk-default-prediction](https://github.com/prasannawarad/credit-risk-default-prediction)** | Default prediction on **255K+ loan records** with ~12% positives: SMOTE inside stratified 5-fold CV, RandomizedSearchCV model comparison, RF threshold calibration, partial-dependence interpretation | Python · scikit-learn · XGBoost · imbalanced-learn |
-| **[CardioRisk](https://github.com/prasannawarad/CardioRisk)** | Config-driven, fully deterministic ETL + ML pipeline over **~300K healthcare records** — modular stages, reproducible seeds, headless CLI execution; champion model at ~91% accuracy / 0.81 AUC | R · tidyverse · caret · randomForest |
-| **Scalable Fleet Risk Analytics** | Hadoop-based ingestion and transformation for multi-state fleet operations with risk and compliance monitoring | Hadoop · HDFS · MapReduce · Power BI |
-| **Instacart Customer Behavior** | Processed 3M+ grocery transactions into analytics-ready datasets with KPI dashboards for demand and ROI tracking | SQL · Python · Tableau |
+- Start with the requirements, and find out what slows people down.
+- Design and build something new that fixes it, including the logic around the data.
+- Use AI where it helps someone make a better decision or skip routine work.
 
-<sub>Also: **[My_Portfolio](https://github.com/prasannawarad/My_Portfolio)** — the source behind [prasannawarad.com](https://prasannawarad.com), including **Prasanna AI**, served by a Cloudflare Worker + Groq.</sub>
+That's as much as I can share publicly.
 
----
+**Software Engineer Intern, AI & Data Engineering, Cloud BC Labs** · Oct 2025 to May 2026<br>
+Reston, VA
 
-### 🛠 Tech I work with
+Built the first version of an AI system that screens job candidates, from the job description onward. No real candidates have used it.
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,r,nodejs,react,nextjs,fastapi,postgres,mysql,mongodb,supabase,aws,docker,pytorch,git,figma&perline=15&theme=dark" alt="tech stack" />
-</p>
+- Automated the hand-offs with n8n and a Groq LLM: a new job description writes its own role-specific questions and emails the candidates. The automated steps take under 2 minutes.
+- Connected DeepFace for identity, Groq for scoring, Whisper for transcription and MediaPipe for proctoring, with nobody moving files between them.
+- Designed the PostgreSQL schema from scratch, so every score, flag and decision can be traced.
 
-<p align="center">
-  <code>Spark</code> · <code>Airflow</code> · <code>Databricks</code> · <code>Delta Lake</code> · <code>Unity Catalog</code> · <code>Kafka</code> · <code>Hadoop</code> · <code>dbt</code> · <code>Snowflake</code> · <code>Redshift</code> · <code>Azure Synapse</code> · <code>Oracle</code><br/>
-  <code>scikit-learn</code> · <code>MLflow</code> · <code>LangChain</code> · <code>LangGraph</code> · <code>RAG / pgvector / ChromaDB / Pinecone</code> · <code>RAGAS</code> · <code>LLM Fine-tuning</code> · <code>Multi-Agent Systems</code> · <code>MCP / FastMCP</code><br/>
-  <code>Groq</code> · <code>Gemini</code> · <code>Tableau</code> · <code>Power BI</code> · <code>REST APIs</code> · <code>Cloudflare Workers</code> · <code>n8n</code> · <code>BullMQ</code> · <code>Prisma</code>
-</p>
+**Data Engineer, HCLTech, for Dollar General** · Feb 2023 to Jul 2024<br>
+Noida, India
 
----
+Optimized the Spark and Airflow pipelines behind Dollar General's retail analytics.
 
-### ⚙️ How I build
+- Tuned the pipelines with partition pruning and query caching, across an analytics stack serving 19,000+ stores. That contributed to a 28% cut in reporting latency.
+- Checked 2M+ transaction records with Python and SQL anomaly detection, and fixed the data gaps that made inventory forecasts less accurate.
+- Built a model with scikit-learn and PyTorch that reads AWS system logs and flags what is likely to fail before it does. It helped cut incident response time by 25%.
 
-```
-simple > clever ──── every architecture decision should survive an interview whiteboard
-pipelines, not scripts ── window functions and partitioned writes, not a for-loop in a Spark wrapper
-free tier, prod patterns ── quotas are real constraints → every LLM call has a fallback chain
-grounded or it didn't happen ── RAG answers ship with citations + RAGAS faithfulness scores
-deployed > demo ──── live URL, seeded demo account, screenshots — or it's not done
-deterministic core ── LLMs decorate the edges; the engine underneath is reproducible math
-```
+## How I work
 
----
+- **People first.** I sit down with the people who will use it before I build anything, to learn what slows them down.
+- **Simple beats clever.** If I can't explain a design on a whiteboard, it's too complicated.
+- **Show the source.** Answers come with their sources, and I measure whether they're true.
+- **Math first, then AI.** Reproducible math works out the numbers. The AI explains them.
 
-### 💼 Experience
+## What I work with
 
-| Role | Focus | Time |
-|------|-------|------|
-| **Software Engineer Intern, Cloud BC Labs** | Built agentic AI hiring automation — REST APIs with Node.js and Python, ETL optimization, behavioral trend analysis | Oct 2025 – May 2026 |
-| **Data Engineer, HCLTech (Client: Dollar General)** | Spark + Airflow reporting pipelines for a national retail network, large-scale transaction analysis, anomaly forecasting on AWS logs | Feb 2023 – Jul 2024 |
+- **Languages and backend:** Python, SQL, TypeScript, R, React, Bash, FastAPI, Flask, Node.js, Express, Docker, GitHub Actions
+- **Agentic AI and LLMs:** RAG, hybrid search, reciprocal rank fusion, MMR, RAGAS, LangChain, MCP, FastMCP, n8n, Groq, Ollama, Whisper
+- **Data engineering:** ETL / ELT, Apache Spark, PySpark, Apache Airflow, Databricks, Delta Lake / Unity Catalog, lakehouse architecture, data modeling, query optimization, data quality validation
+- **ML and statistics:** scikit-learn, PyTorch, pandas, NumPy, classification, model evaluation, DeepFace, MediaPipe
+- **Databases and cloud:** PostgreSQL, pgvector, ChromaDB, Pinecone, Supabase, Snowflake, Databricks Lakebase, AWS
 
-```text
-5-stage  hiring process automated end-to-end with LLM agents
-Top 5    Goldman Sachs × UTD JSOM Hackathon — InvestIQ
-2M+      retail transaction records analyzed to improve reporting data quality
-28%      query latency reduction in real-time reporting pipelines
-300+     fleet assets monitored across 14 states in risk analytics workflows
-3M+      grocery transactions processed for segmentation and demand insights
-```
+## Education and certifications
 
----
+- **MS, Information Technology & Management**, The University of Texas at Dallas, 2026. GPA 3.88, Dean's Excellence Scholar, with a graduate certificate in Business Analytics & Data Mining.
+- **BE, Electrical Engineering**, Savitribai Phule Pune University, 2022.
+- **Certifications:** DataExpert.io AI Data Engineer, Snowflake SnowPro Platform Associate, Salesforce Certified AI Associate, KNIME Basic Proficiency, HIPAA Awareness.
 
-### 🎓 Education
+## Away from work
 
-- **The University of Texas at Dallas** — M.S. in Information Technology & Management (May 2026)<br/>
-  Dean's Excellence Scholar · GPA 3.88 · Graduate Certificate in Business Analytics & Data Mining
-- **Savitribai Phule Pune University** — B.E. in Electrical Engineering
-
----
-
-### ⏰ Off the clock — `crontab -l`
-
-```
-┌─ weekends ────── cricket · pickleball · table tennis · soccer
-├─ weekly ──────── soccer matches (haven't missed a week yet)
-├─ nightly ─────── anime · Marvel · Suits · Billions · Modern Family reruns
-├─ ongoing ─────── fiction & philosophy reading
-└─ on trigger ──── random idea → side project → somehow becomes a real tool
-```
-
----
-
-### 🚀 What I'm focused on now
-
-Since completing my M.S. and my internship at Cloud BC Labs in May 2026, I've been deepening my lakehouse and agentic-AI engineering through structured boot camps and shipping the results publicly.
-
-- **Databricks lakehouse boot camp** — Spark on Delta Lake / Unity Catalog, Lakebase Postgres, pgvector serving, and MCP tool servers; capstone shipped as **[market-research-copilot](https://github.com/prasannawarad/market-research-copilot)**
-- **Production RAG & LLM evaluation** — grounded answers, cited sources, faithfulness measured rather than assumed
-- **Shipping end to end** — six of the projects above are deployed and publicly accessible, not screenshots in a slide deck
-
-**Open to full-time Data Engineer / AI/ML Engineer / Data Platform roles.** Based in Dallas, TX and willing to relocate anywhere in the U.S.
-Reach me at [waradprasanna@gmail.com](mailto:waradprasanna@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/prasannawarad).
+I play cricket, pickleball and table tennis, and watch soccer every single week. I read fiction and philosophy, binge Suits, Billions and Modern Family, and I'm a big Marvel and anime fan.
