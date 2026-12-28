@@ -1,8 +1,10 @@
 <a href="https://prasannawarad.com"><img src="./assets/hero.svg" width="100%" alt="Prasanna Warad. I build software, data pipelines, and the AI that runs on them."></a>
 
-**I'm a software developer at FPL (Florida Power & Light), building new apps for power delivery.** I studied electrical engineering, then worked in data, then AI. This job needs all three, and that's as much as I can share about it publicly.
+**I'm a software developer at FPL (Florida Power & Light), and a data and AI engineer.** I build new power delivery apps around a lot of electrical data. I learned how power moves, then how data moves, then how to put AI to work, and now I use all three. That's as much as I can share about the job publicly.
 
-Before FPL, I worked on the pipelines behind Dollar General's retail analytics at HCLTech, and built the first version of an AI hiring system at Cloud BC Labs.
+Before FPL, I built the first version of an AI hiring system at Cloud BC Labs, and worked on the pipelines behind Dollar General's retail analytics at HCLTech.
+
+**I'm open to new full-time roles in data and AI.** If your team needs software, data and AI to work together, [I'd like to help build it](mailto:waradprasanna@gmail.com?subject=A%20data%20or%20AI%20role).
 
 [LinkedIn](https://www.linkedin.com/in/prasannawarad) · [Resume](https://prasannawarad.com/resume/) · [Email](mailto:waradprasanna@gmail.com)
 
@@ -71,11 +73,29 @@ CHECK (status IN ('open', 'in_progress', 'resolved'))
 
 [CodeLens AI](https://github.com/prasannawarad/codelens-ai) scores a codebase from 0 to 100. It [hashes every file](https://github.com/prasannawarad/codelens-ai/blob/72124adc32479051f7a96dd987c9795ac0d99758/server/src/services/incremental.js#L8-L21), and a re-audit sends only the changed ones to the model. If nothing changed, it doesn't call the model at all.
 
-**The catch:** after a partial audit the AI's scores cover only the changed files, so two totals aren't strictly comparable.
+**The catch:** after a partial audit the AI's scores cover only the changed files, so two totals aren't strictly comparable. I also labeled 13 defects by hand to test it, and I haven't published the AI's score on them yet.
 
 </details>
 
 <details open>
+<summary><code>CHECK</code> <b>"How do we know the answers are any good?"</b><br>Test them, and publish the bad score too.</summary>
+
+<br>
+
+[SEC Filing Intelligence](https://github.com/prasannawarad/sec-rag-intel) answers questions about eight companies' annual reports, and cites the filing each answer came from. I put together [20 questions](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/README.md?plain=1#L114-L133) and had a second AI check how much of each answer the filings backed up. It managed to score 18 of them:
+
+```text
+one company  ██████████████░  0.92
+several      ████████░░░░░░░  0.52
+```
+
+The problem was the search, not the AI. One search picked five passages from all eight reports at once, so whichever companies ranked highest took the slots. Now [each company you name gets its own search](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/src/retrieval/retriever.py#L89-L97).
+
+**The catch:** I haven't rerun the whole test since the fix, so I can show you better searches, but not a better score yet. [The full story](https://prasannawarad.com/work/sec-filing-intelligence/) has the rest of what's wrong with it.
+
+</details>
+
+<details>
 <summary><code>CHECK</code> <b>"It cited a source that doesn't exist."</b><br>Check every citation against the real list. Drop the fakes before anything is saved.</summary>
 
 <br>
@@ -88,17 +108,6 @@ if (survivors.length === 0) continue
 ```
 
 **The catch:** it proves the source is real, not that the AI read it correctly. [Try it live](https://incident-room-pw.app.space) (needs a sign-in).
-
-</details>
-
-<details>
-<summary><code>CHECK</code> <b>"How do we know the answers are any good?"</b><br>Test it, and publish the bad score too. Mine got 0.92 on one company and 0.52 on several.</summary>
-
-<br>
-
-[SEC Filing Intelligence](https://github.com/prasannawarad/sec-rag-intel) answers questions from the annual reports of eight companies. I [scored 20 questions](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/README.md?plain=1#L114-L133) on faithfulness: does the answer stick to the documents? One search across everything did badly on several companies, so now [each company gets its own](https://github.com/prasannawarad/sec-rag-intel/blob/46b38928ee096d3f2fd10ddda18ce870a6811001/src/retrieval/retriever.py#L89-L97).
-
-**The catch:** I haven't published a re-run since the fix, so I can't tell you it worked yet.
 
 </details>
 
@@ -132,6 +141,7 @@ Got one I missed? [Send it over](mailto:waradprasanna@gmail.com).
 - **Leading a team?** [Read how RAGBase works](https://prasannawarad.com/work/ragbase/), including what's wrong with the released version.
 - **Writing the code?** [Start with these Spark window functions](https://github.com/prasannawarad/market-research-copilot/blob/5c4a196d97c965658c2921aa324d4f4459c95222/pipeline/market_pipeline_serverless.py#L306-L334). They feed a stock-research agent with 11 tools, and four of them write back.
 - **Interviewing this week?** [PrepAI Pro](https://prepai.prasannawarad.com) asks you five questions and grades you.
+- **Doing the interviewing?** I'm at FPL now and open to new roles. [Email me about yours](mailto:waradprasanna@gmail.com?subject=A%20data%20or%20AI%20role).
 
 ## `crontab -l`
 
