@@ -128,7 +128,7 @@ Got one I missed? [Send it over](mailto:waradprasanna@gmail.com).
 
 ## Pick a door
 
-- **Running a company?** [Drop a CSV into DataDoc AI](https://datadocai.netlify.app) and ask it a question in plain English.
+- **Running a company?** [Ask eight companies' annual reports a question](https://sec-rag-intel.streamlit.app) in plain English. If the app is asleep, press its button to wake it.
 - **Leading a team?** [Read how RAGBase works](https://prasannawarad.com/work/ragbase/), including what's wrong with the released version.
 - **Writing the code?** [Start with these Spark window functions](https://github.com/prasannawarad/market-research-copilot/blob/5c4a196d97c965658c2921aa324d4f4459c95222/pipeline/market_pipeline_serverless.py#L306-L334). They feed a stock-research agent with 11 tools, and four of them write back.
 - **Interviewing this week?** [PrepAI Pro](https://prepai.prasannawarad.com) asks you five questions and grades you.
